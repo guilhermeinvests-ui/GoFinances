@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: gofinances-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gostack_desafio06
+    ports:
+      - '5433:5432'
+    volumes:
+      - gofinances-pgdata:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  gofinances-pgdata:
