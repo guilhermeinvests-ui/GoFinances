@@ -15,28 +15,39 @@ csv-parse, Jest + supertest.
 
 ## Prerequisites
 
-- Node.js
-- Yarn classic (1.x)
-- Docker (for the local PostgreSQL database)
+- Docker (for the full-stack Compose setup), or
+- Node.js + Yarn classic (1.x) to run the API directly
 
-## Running locally
+## Running the full stack (Docker Compose)
+
+This repo owns the full-stack `docker-compose.yml`: PostgreSQL, this
+backend (migrations run automatically on container start), and the
+frontend, which is built from the sibling checkout — clone both repos
+side by side:
 
 ```bash
-# 1. Start PostgreSQL (localhost:5433, databases gostack_desafio06
-#    and gostack_desafio06_tests are created by docker/init.sql)
-docker compose up -d
-
-# 2. Install dependencies
-yarn
-
-# 3. Run the database migrations
-yarn typeorm migration:run
-
-# 4. Start the API in development mode
-yarn dev:server
+git clone https://github.com/guilhermeinvests-ui/GoFinances.git
+git clone https://github.com/guilhermeinvests-ui/GoFinances-Web.git
+cd GoFinances
+docker compose up --build
 ```
 
-The API listens on http://localhost:3333.
+- Frontend: http://localhost:3000
+- API: http://localhost:3333
+- PostgreSQL: localhost:5433 (databases `gostack_desafio06` and
+  `gostack_desafio06_tests`, created by `docker/init.sql`)
+
+If the frontend checkout lives elsewhere, point `FRONTEND_CONTEXT` at it.
+To run only the database (e.g. for the test suite): `docker compose up -d db`.
+
+## Running the API directly
+
+```bash
+docker compose up -d db   # PostgreSQL only
+yarn                      # install dependencies
+yarn typeorm migration:run
+yarn dev:server           # API on http://localhost:3333
+```
 
 For a production-style run: `yarn build` followed by `yarn start`.
 
