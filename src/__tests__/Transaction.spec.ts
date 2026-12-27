@@ -57,6 +57,7 @@ describe('Transaction', () => {
 
     const response = await request(app).get('/transactions');
 
+    expect(response.header['access-control-allow-origin']).toBe('*');
     expect(response.body.transactions).toHaveLength(3);
     expect(response.body.balance).toMatchObject({
       income: 8000,
